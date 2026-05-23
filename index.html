@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Clínica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div>
+            <h2>🏥 ClinicaMed</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Painel Administrativo</p>
+        </div>
+        <button class="logout-btn" id="btn-logout">Sair do Sistema 🚪</button>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header-panel">
+            <h1>Dashboard Clínico</h1>
+            <span style="font-size: 0.9rem; color: var(--text-muted);">Status da API: <strong style="color: var(--success);">Online</strong></span>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="section">
+                <h3>🩺 Novo Atendimento</h3>
+                <div class="row">
+                    <input type="text" id="nome" placeholder="Nome do paciente">
+                    <input type="text" id="sintoma" placeholder="Sintoma principal">
+                </div>
+                <button id="btn-registrar" style="width: 100%;">Salvar Atendimento</button>
+            </div>
+
+            <div class="section" style="border-top: 4px solid var(--warning);">
+                <h3>⚙️ Gerenciar Paciente (PUT / DELETE)</h3>
+                <div class="row">
+                    <input type="number" id="manage-id" placeholder="ID" style="flex: 1;">
+                    <input type="text" id="manage-nome" placeholder="Novo nome do paciente" style="flex: 3;">
+                </div>
+                <div class="row">
+                    <button class="btn-warning" id="btn-atualizar" style="flex: 1;">✏️ Atualizar</button>
+                    <button class="btn-danger" id="btn-deletar" style="flex: 1;">🗑️ Deletar</button>
+                </div>
+            </div>
+
+            <div class="section wide-section">
+                <h3>📋 Lista de Pacientes Cadastrados (ID por paciente)</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr style="background-color: #f8fafc;">
+                                <th style="color: var(--text-muted);">ID</th>
+                                <th style="color: var(--text-muted);">Nome</th>
+                                <th style="color: var(--text-muted);">Sintoma</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-pacientes">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 15px;">Nenhum paciente carregado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>📊 Consultas ao Banco</h3>
+                <div class="grid">
+                    <button id="btn-etapa6">JOIN Básico</button>
+                    <button id="btn-etapa7">JOIN Completo</button>
+                    <button id="btn-etapa8">Pacientes com Febre</button>
+                    <button id="btn-etapa9">Total por Paciente</button>
+                    <button id="desafio-btn">🚀 Sintoma Mais Frequente</button>
+                </div>
+            </div>
+
+            <div class="section" style="border-top: 4px solid var(--primary);">
+                <h3>💻 Console de Resultado</h3>
+                <div id="resultado" class="resultado">Aguardando comando do sistema...</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

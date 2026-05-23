@@ -1,0 +1,207 @@
+:root {
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --bg: #f1f5f9;
+    --sidebar-bg: #0f172a;
+    --surface: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --border: #e2e8f0;
+}
+
+/* Configuração base para o layout em duas colunas funcionar */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    display: flex; /* Alinha sidebar e conteúdo lado a lado */
+    min-height: 100vh;
+}
+
+/* Barra Lateral Fixa na Esquerda */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Área do Conteúdo Principal na Direita */
+.main-content {
+    flex: 1;
+    padding: 2.5rem;
+    box-sizing: border-box;
+    background-color: var(--bg);
+}
+
+.header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+.header-panel h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    color: #1e293b;
+}
+
+/* Grid Organizador dos Cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Estilo Individual de cada Card */
+.section {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+}
+
+/* Força o card da tabela a ocupar as duas colunas quando a tela for grande */
+.wide-section {
+    grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+    .wide-section {
+        grid-column: span 1;
+    }
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+.section h3 {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    color: #1e293b;
+}
+
+/* Inputs e Alinhamento */
+.row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: #f8fafc;
+    color: var(--text-main);
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #fff;
+}
+
+/* Botões */
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-warning { background-color: var(--warning); }
+.btn-warning:hover { background-color: #d97706; }
+
+.btn-danger { background-color: var(--danger); }
+.btn-danger:hover { background-color: #dc2626; }
+
+.logout-btn {
+    background-color: #334155;
+    width: 100%;
+    margin-top: auto;
+}
+.logout-btn:hover { background-color: #475569; }
+
+/* Grid de Botões de Consulta */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#desafio-btn {
+    grid-column: span 2;
+    background-color: var(--success);
+}
+#desafio-btn:hover { background-color: #059669; }
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+
+table th, table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Console Hacker */
+.resultado {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 1.25rem;
+    border-radius: 8px;
+    min-height: 100px;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 0.9rem;
+    border: 1px solid #1e293b;
+}
